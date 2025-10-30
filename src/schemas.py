@@ -5,13 +5,19 @@ from datetime import datetime
 
 class StudyPlanRequest(BaseModel):
     """Esquema de solicitud para generar un plan de estudio"""
-    topics: List[str] = Field(..., min_items=1, description="Lista de temas a cubrir")
-    total_weeks: int = Field(..., ge=1, le=52, description="Número total de semanas del plan")
-    weekly_hours: float = Field(..., ge=0.5, le=168, description="Horas de dedicación semanal")
-    start_date: str = Field(..., description="Fecha de inicio en formato YYYY-MM-DD")
-    blocked_weeks: Optional[List[int]] = Field(default=[], description="Semanas bloqueadas (vacaciones, etc.)")
-    milestones: Optional[List[str]] = Field(default=[], description="Hitos o evaluaciones importantes")
-    
+    topics: List[str] = Field(..., min_items=1,
+                              description="Lista de temas a cubrir")
+    total_weeks: int = Field(..., ge=1, le=52,
+                             description="Número total de semanas del plan")
+    weekly_hours: float = Field(..., ge=0.5, le=168,
+                                description="Horas de dedicación semanal")
+    start_date: str = Field(...,
+                            description="Fecha de inicio en formato YYYY-MM-DD")
+    blocked_weeks: Optional[List[int]] = Field(
+        default=[], description="Semanas bloqueadas (vacaciones, etc.)")
+    milestones: Optional[List[str]] = Field(
+        default=[], description="Hitos o evaluaciones importantes")
+
     @validator('start_date')
     def validate_date_format(cls, v):
         try:
@@ -19,7 +25,7 @@ class StudyPlanRequest(BaseModel):
             return v
         except ValueError:
             raise ValueError('La fecha debe estar en formato YYYY-MM-DD')
-    
+
     @validator('topics')
     def validate_topics_not_empty(cls, v):
         if any(not topic.strip() for topic in v):
@@ -41,7 +47,8 @@ class StudyPlanRequest(BaseModel):
 
 class ActivitySchema(BaseModel):
     """Esquema para una actividad dentro de una semana"""
-    type: str = Field(..., description="Tipo de actividad: theory, practice, review, assessment")
+    type: str = Field(...,
+                      description="Tipo de actividad: theory, practice, review, assessment")
     description: str
     estimated_hours: float = Field(..., ge=0)
     resources: List[str] = Field(default=[])
